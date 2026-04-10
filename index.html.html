@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f5f5f7">
+<title>크립토 마켓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   APPLE + TESLA STYLE
+   Light / SF-style typography / Clean Cards
+   ═══════════════════════════════════════════ */
+:root {
+  --bg:      #f5f5f7;
+  --surface: #ffffff;
+  --surface2:#f5f5f7;
+  --border:  rgba(0,0,0,.08);
+  --border2: rgba(0,0,0,.14);
+
+  --tx:   #1d1d1f;
+  --t2:   #6e6e73;
+  --t3:   #aeaeb2;
+
+  --up:   #d70010;
+  --upbg: rgba(215,0,16,.08);
+  --upbd: rgba(215,0,16,.2);
+  --dn:   #0064d2;
+  --dnbg: rgba(0,100,210,.08);
+  --dnbd: rgba(0,100,210,.2);
+
+  --blue:  #0071e3;
+  --bluebg:rgba(0,113,227,.1);
+
+  --r: 18px;
+  --r2: 12px;
+  --r3: 8px;
+  --font: 'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  --sh: 0 2px 12px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04);
+  --sh2: 0 8px 32px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:      #000000;
+    --surface: #1c1c1e;
+    --surface2:#2c2c2e;
+    --border:  rgba(255,255,255,.08);
+    --border2: rgba(255,255,255,.16);
+    --tx:  #f5f5f7;
+    --t2:  #98989d;
+    --t3:  #48484a;
+    --sh:  0 2px 12px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.04);
+    --sh2: 0 8px 32px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ─── Navigation Bar ──────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(245,245,247,.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 max(20px, env(safe-area-inset-left));
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  nav { background: rgba(0,0,0,.82); }
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tx);
+  letter-spacing: -.4px;
+}
+
+.live-ring {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 0 2px rgba(52,199,89,.25);
+  animation: pulse-ring 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 0 2px rgba(52,199,89,.25); }
+  50%      { box-shadow: 0 0 0 5px rgba(52,199,89,.1); }
+}
+
+.nav-right { display: flex; align-items: center; gap: 8px; }
+
+.fx-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.fx-tag b { color: var(--tx); font-weight: 600; }
+
+.cd-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--t2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.cd-svg { transform: rotate(-90deg); width: 18px; height: 18px; display: block; flex-shrink: 0; }
+.cd-svg circle { fill: none; stroke-width: 2.5; }
+.cd-svg .bg { stroke: var(--border2); }
+.cd-svg .fg { stroke: var(--blue); stroke-linecap: round; stroke-dasharray: 44; transition: stroke-dashoffset 1s linear; }
+.cd-n { position: absolute; }
+.cd-pill { position: relative; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; }
+.cd-num { position: absolute; font-size: 8px; font-weight: 800; color: var(--blue); line-height: 1; }
+
+.btn-refresh {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: opacity .15s;
+  white-space: nowrap;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-refresh:active { opacity: .75; }
+.btn-refresh:disabled { opacity: .45; }
+
+/* ─── API Status Strip ────────────────────────── */
+#apiStrip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 6px max(20px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 11px;
+  color: var(--t3);
+}
+
+.api-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ap-ok   { background: rgba(52,199,89,.12);  color: #1a7f37; border: 1px solid rgba(52,199,89,.25); }
+.ap-fail { background: var(--dnbg); color: var(--dn);  border: 1px solid var(--dnbd); }
+.ap-warn { background: rgba(255,159,10,.12); color: #a66000; border: 1px solid rgba(255,159,10,.25); }
+.ap-load { background: var(--bluebg); color: var(--blue); border: 1px solid rgba(0,113,227,.25); animation: fade .9s ease-in-out infinite; }
+@keyframes fade { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+#tsUpdate { margin-left: auto; font-size: 11px; color: var(--t3); flex-shrink: 0; }
+
+/* ─── Main Layout ─────────────────────────────── */
+#main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px max(20px, env(safe-area-inset-left));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Sections ────────────────────────────────── */
+.section {
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  overflow: hidden;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sec-sub {
+  font-size: 12px;
+  color: var(--t2);
+  margin-top: 2px;
+}
+
+/* ─── Loading ─────────────────────────────────── */
+#ldCard {
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  padding: 72px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ld-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--border2);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin .75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ld-title { font-size: 17px; font-weight: 600; color: var(--tx); }
+.ld-sub   { font-size: 13px; color: var(--t2); text-align: center; }
+
+/* ─── Hero Stats ──────────────────────────────── */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.hstat {
+  background: var(--surface);
+  padding: 18px 24px;
+}
+
+.hstat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 6px;
+}
+
+.hstat-val {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.hstat-val.up { color: var(--up); }
+.hstat-val.dn { color: var(--dn); }
+
+.hstat-sub {
+  font-size: 12px;
+  color: var(--t2);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.hstat-sub.up { color: var(--up); }
+.hstat-sub.dn { color: var(--dn); }
+
+/* ─── Form Area ───────────────────────────────── */
+.form-area {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.form-select, .form-input {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--tx);
+  padding: 10px 12px;
+  border-radius: var(--r3);
+  font-family: var(--font);
+  font-size: 15px;
+  outline: none;
+  min-height: 44px;
+  transition: border-color .15s, box-shadow .15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-select { cursor: pointer; min-width: 220px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23aeaeb2' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+.form-input { width: 150px; }
+.form-select:focus, .form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,113,227,.15); }
+
+.btn-add {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--r3);
+  padding: 0 22px;
+  height: 44px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-add:active { opacity: .8; }
+
+.btn-clr {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--t2);
+  border-radius: var(--r3);
+  padding: 0 16px;
+  height: 44px;
+  font-family: var(--font);
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: auto;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.btn-clr:hover { border-color: var(--up); color: var(--up); }
+
+.btn-del {
+  background: transparent;
+  border: none;
+  color: var(--t3);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: all .15s;
+  min-width: 32px;
+  min-height: 32px;
+}
+.btn-del:hover { background: var(--upbg); color: var(--up); }
+
+/* ─── Portfolio Split ─────────────────────────── */
+.port-split {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+}
+
+.port-charts-area {
+  padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chart-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+}
+
+.chart-box { position: relative; height: 180px; }
+
+/* ─── Tables ──────────────────────────────────── */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table { width: 100%; border-collapse: collapse; }
+
+thead { position: sticky; top: 52px; z-index: 10; }
+
+th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .15s;
+  user-select: none;
+}
+th:hover { color: var(--tx); }
+th.num { text-align: right; }
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+td.num { text-align: right; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(0,0,0,.02); }
+@media (prefers-color-scheme: dark) { tr:hover td { background: rgba(255,255,255,.03); } }
+
+/* ─── Coin Cell ───────────────────────────────── */
+.coin-cell { display: flex; align-items: center; gap: 10px; }
+.coin-icon {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; color: var(--t2);
+  flex-shrink: 0;
+  font-family: -apple-system, monospace;
+}
+.coin-name { font-weight: 600; font-size: 14px; letter-spacing: -.2px; }
+.coin-sym  { font-size: 12px; color: var(--t2); }
+
+/* ─── Badges ──────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.2px;
+}
+.b-up { background: var(--upbg); color: var(--up); }
+.b-dn { background: var(--dnbg); color: var(--dn); }
+.b-nu { background: var(--surface2); color: var(--t3); }
+
+/* ─── Colors ──────────────────────────────────── */
+.up  { color: var(--up); }
+.dn  { color: var(--dn); }
+.mu  { color: var(--t2); }
+.di  { color: var(--t3); }
+
+/* ─── Toolbar ─────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 140px;
+  max-width: 260px;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--tx);
+  padding: 9px 12px 9px 34px;
+  border-radius: var(--r3);
+  font-size: 14px;
+  font-family: var(--font);
+  outline: none;
+  min-height: 40px;
+  -webkit-appearance: none;
+  transition: border-color .15s;
+}
+.search-box input:focus { border-color: var(--blue); }
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--t3);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.sort-wrap { display: flex; align-items: center; gap: 6px; }
+.sort-label { font-size: 13px; color: var(--t2); white-space: nowrap; }
+
+select.sort-sel {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--tx);
+  padding: 9px 28px 9px 10px;
+  border-radius: var(--r3);
+  font-size: 13px;
+  font-family: var(--font);
+  cursor: pointer;
+  outline: none;
+  min-height: 40px;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aeaeb2' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.row-count { margin-left: auto; font-size: 13px; color: var(--t2); white-space: nowrap; }
+
+/* ─── Kimchi Grid ─────────────────────────────── */
+#kimGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.kim-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.kim-card:hover { transform: translateY(-2px); box-shadow: var(--sh2); }
+.kim-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--r2) var(--r2) 0 0;
+}
+.kim-card.kh::after { background: var(--up); }
+.kim-card.kp::after { background: #ff9f0a; }
+.kim-card.kn::after { background: var(--dn); }
+
+.k-sym  { font-size: 12px; font-weight: 700; color: var(--t2); letter-spacing: .5px; margin-bottom: 4px; }
+.k-prem { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 10px; line-height: 1; letter-spacing: -.5px; }
+.k-row  { display: flex; justify-content: space-between; font-size: 11px; color: var(--t3); margin-bottom: 3px; }
+.k-row span:last-child { color: var(--t2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.k-status { margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .2px; }
+
+/* ─── M2 Section ──────────────────────────────── */
+.m2-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.m2-body { padding: 20px 24px; }
+
+.m2-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--surface2);
+  border-radius: var(--r3);
+  border-left: 3px solid var(--blue);
+  font-size: 13px;
+  color: var(--t2);
+  line-height: 1.7;
+}
+.m2-note strong { color: var(--tx); }
+
+/* ─── More Button ─────────────────────────────── */
+.more-row td { text-align: center; padding: 16px !important; }
+.more-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--t2);
+  padding: 9px 24px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .15s;
+  min-height: 40px;
+}
+.more-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ─── WS Badge ────────────────────────────────── */
+.ws-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a7f37;
+  background: rgba(52,199,89,.12);
+  border: 1px solid rgba(52,199,89,.25);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+.ws-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #34c759;
+  animation: pulse-ring 1.5s ease-in-out infinite;
+}
+
+/* ─── Note ────────────────────────────────────── */
+.note-warn {
+  background: rgba(255,159,10,.1);
+  border: 1px solid rgba(255,159,10,.25);
+  border-radius: var(--r3);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #a66000;
+}
+
+/* ─── Hidden ──────────────────────────────────── */
+.hidden { display: none !important; }
+.fade { animation: fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+/* ═══ MOBILE RESPONSIVE ═══════════════════════ */
+@media (max-width: 900px) {
+  .port-split { grid-template-columns: 1fr; }
+  .port-charts-area { border-right: none; border-bottom: 1px solid var(--border); }
+  .hero-stats, .m2-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  #main { padding: 14px 16px; gap: 14px; }
+  nav { padding: 0 16px; }
+  #apiStrip { padding: 6px 16px; }
+
+  .sec-head { padding: 16px 18px 12px; }
+  .sec-title { font-size: 16px; }
+
+  .form-area { padding: 14px 18px; }
+  .form-select { min-width: 0; width: 100%; }
+  .form-input { width: 100%; }
+  .form-row { flex-direction: column; gap: 8px; }
+  .btn-clr { margin-left: 0; width: 100%; justify-content: center; }
+  .btn-add { width: 100%; justify-content: center; }
+
+  .hero-stats, .m2-stats { grid-template-columns: repeat(2, 1fr); }
+  .hstat { padding: 14px 16px; }
+  .hstat-val { font-size: 20px; }
+
+  #kimGrid { grid-template-columns: repeat(2, 1fr); padding: 14px 16px; gap: 8px; }
+
+  .toolbar { padding: 10px 16px; gap: 8px; }
+  .search-box { max-width: 100%; }
+
+  th { padding: 9px 12px; }
+  td { padding: 10px 12px; font-size: 13px; }
+
+  .port-charts-area { padding: 14px 18px; }
+  .m2-body { padding: 14px 18px; }
+  .chart-box { height: 150px; }
+
+  .fx-tag { display: none; }
+
+  .hstat-label { font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  .hero-stats, .m2-stats { grid-template-columns: 1fr 1fr; }
+  .hstat-val { font-size: 18px; }
+  #kimGrid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand">
+    <div class="live-ring"></div>
+    크립토 마켓
+  </div>
+  <div class="nav-right">
+    <div class="fx-tag">$1 = <b id="fxVal">—</b>원</div>
+    <div class="cd-wrap">
+      <div class="cd-pill">
+        <svg class="cd-svg" viewBox="0 0 18 18">
+          <circle class="bg" cx="9" cy="9" r="7"/>
+          <circle class="fg" id="cdCircle" cx="9" cy="9" r="7"/>
+        </svg>
+        <span class="cd-num" id="cdNum">10</span>
+      </div>
+      <span style="font-size:12px">자동</span>
+    </div>
+    <button class="btn-refresh" id="rfBtn">↻ 갱신</button>
+  </div>
+</nav>
+
+<!-- ══ API STRIP ══ -->
+<div id="apiStrip">
+  <span style="font-size:11px;font-weight:600;color:var(--t3)">API</span>
+  <span class="api-pill ap-load" id="tUp">⏳ 업비트</span>
+  <span class="api-pill ap-load" id="tGk">⏳ CoinGecko</span>
+  <span class="api-pill ap-load" id="tM2">⏳ M2</span>
+  <span class="api-pill ap-load" id="tFx">⏳ 환율</span>
+  <span id="tsUpdate"></span>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div id="main">
+
+  <!-- 로딩 -->
+  <div id="ldCard">
+    <div class="ld-spinner"></div>
+    <div class="ld-title" id="ldMsg">초기화 중...</div>
+    <div class="ld-sub">업비트 실시간 연결 중<br>처음 로딩은 5~10초 소요됩니다</div>
+  </div>
+
+  <!-- ══════ 포트폴리오 ══════ -->
+  <div class="section hidden" id="portCard">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">💼 내 포트폴리오</div>
+        <div class="sec-sub">보유 코인 수익률 실시간 추적</div>
+      </div>
+      <div id="wsStatus"></div>
+    </div>
+
+    <!-- 입력 폼 -->
+    <div class="form-area">
+      <div class="form-row">
+        <div class="form-field">
+          <div class="form-label">코인 선택</div>
+          <select class="form-select" id="coinSel">
+            <option value="">⏳ 로딩 중...</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <div class="form-label">평균 매수가 (KRW)</div>
+          <input class="form-input" type="number" id="bpInp" placeholder="예: 140,000,000" min="0" inputmode="decimal">
+        </div>
+        <div class="form-field">
+          <div class="form-label">보유 수량</div>
+          <input class="form-input" type="number" id="bqInp" placeholder="예: 0.05" min="0" step="any" style="width:130px" inputmode="decimal">
+        </div>
+        <div class="form-field" style="justify-content:flex-end">
+          <div class="form-label" style="visibility:hidden">x</div>
+          <button class="btn-add" id="addBtn">+ 추가</button>
+        </div>
+        <div class="form-field" style="justify-content:flex-end">
+          <div class="form-label" style="visibility:hidden">x</div>
+          <button class="btn-clr" id="clrBtn">전체 삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 요약 통계 -->
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-label">총 투자금액</div>
+        <div class="hstat-val" id="sInv">—</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">현재 평가금액</div>
+        <div class="hstat-val" id="sCur">—</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">평가 손익</div>
+        <div class="hstat-val" id="sPnl">—</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">총 수익률</div>
+        <div class="hstat-val" id="sRet">—</div>
+      </div>
+    </div>
+
+    <!-- 차트 + 테이블 -->
+    <div class="port-split">
+      <div class="port-charts-area">
+        <div>
+          <div class="chart-label">코인별 손익</div>
+          <div class="chart-box"><canvas id="pnlC"></canvas></div>
+        </div>
+        <div>
+          <div class="chart-label">보유 비중</div>
+          <div class="chart-box"><canvas id="alcC"></canvas></div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>코인</th>
+            <th class="num">보유량</th>
+            <th class="num">평균 매수가</th>
+            <th class="num">현재가</th>
+            <th class="num">평가금액</th>
+            <th class="num">손익</th>
+            <th class="num">수익률</th>
+            <th></th>
+          </tr></thead>
+          <tbody id="ptBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ 글로벌 M2 ══════ -->
+  <div class="section hidden" id="m2Card">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">🌍 글로벌 M2 유동성</div>
+        <div class="sec-sub">미국 연준(FRED) 기준 · ▲빨강 상승 · ▼파랑 하락</div>
+      </div>
+      <div class="sec-sub" id="m2Src">FRED M2SL</div>
+    </div>
+    <div class="m2-stats">
+      <div class="hstat">
+        <div class="hstat-label">미국 M2</div>
+        <div class="hstat-val" id="m2Val">—</div>
+        <div class="hstat-sub" id="m2ValSub">조 달러</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">전월 대비</div>
+        <div class="hstat-val" id="m2Mom">—</div>
+        <div class="hstat-sub" id="m2MomSub">—</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">전년 대비</div>
+        <div class="hstat-val" id="m2Yoy">—</div>
+        <div class="hstat-sub" id="m2YoySub">—</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">기준 월</div>
+        <div class="hstat-val" style="font-size:18px" id="m2Date">—</div>
+        <div class="hstat-sub">FRED 공식</div>
+      </div>
+    </div>
+    <div class="m2-body">
+      <div class="chart-label" style="margin-bottom:14px">미국 M2 월별 추이 (조 달러)</div>
+      <div style="position:relative;height:200px">
+        <canvas id="m2Chart"></canvas>
+      </div>
+      <div class="m2-note">
+        <strong>M2와 암호화폐 상관관계</strong> — 글로벌 M2 유동성 증가 시 위험자산(암호화폐) 상승 압력이 높아지며, 통상 <strong>3~6개월 시차</strong>를 두고 비트코인 가격에 반영됩니다. 글로벌 M2는 미국 M2의 약 4~5배 수준입니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ 김치 프리미엄 ══════ -->
+  <div class="section hidden" id="kimCard">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">🌶️ 김치 프리미엄</div>
+        <div class="sec-sub">업비트 KRW ÷ (CoinGecko 글로벌 USD × 환율) − 1</div>
+      </div>
+    </div>
+    <div id="kimNoteWrap" class="hidden" style="padding:0 20px 0">
+      <div id="kimNote" class="note-warn"></div>
+    </div>
+    <div id="kimGrid"></div>
+  </div>
+
+  <!-- ══════ 시장 현황 ══════ -->
+  <div class="section hidden" id="mktCard">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">📈 시장 현황</div>
+        <div class="sec-sub">업비트 KRW 마켓 전체 · ▲빨강 상승 · ▼파랑 하락</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="srInp" placeholder="코인 검색 (이름 / 심볼)">
+      </div>
+      <div class="sort-wrap">
+        <span class="sort-label">정렬</span>
+        <select class="sort-sel" id="sortSel">
+          <option value="vol_d">거래대금 높은 순</option>
+          <option value="vol_u">거래대금 낮은 순</option>
+          <option value="chg_d">등락률 높은 순</option>
+          <option value="chg_u">등락률 낮은 순</option>
+          <option value="px_d">가격 높은 순</option>
+          <option value="px_u">가격 낮은 순</option>
+          <option value="nm_a">이름 가나다 ↑</option>
+          <option value="nm_d">이름 가나다 ↓</option>
+          <option value="sy_a">심볼 A–Z</option>
+        </select>
+      </div>
+      <span class="row-count" id="mktCnt"></span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:38px">#</th>
+          <th>코인</th>
+          <th class="num">현재가</th>
+          <th class="num">전일대비</th>
+          <th class="num">등락률</th>
+          <th class="num">24h 거래량</th>
+          <th class="num">24h 거래대금</th>
+          <th class="num">52주 최고</th>
+          <th class="num">52주 최저</th>
+        </tr></thead>
+        <tbody id="mktBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /#main -->
+
+<script>
+'use strict';
+
+/* ════════════════════════════════════════════════
+   상태
+   ════════════════════════════════════════════════ */
+var S = {
+  markets: [], tickers: {}, geckoKRW: {}, geckoUSD: {},
+  m2Data: [], usdKrw: 1380, portfolio: [],
+  sortBy: 'vol_d', search: '', showCnt: 50,
+  charts: {pnl: null, alc: null, m2: null},
+  ws: null, wsActive: false, priceSource: null,
+  cdTimer: null, autoTimer: null, cdSec: 10,
+};
+
+var LS_KEY = 'cryptoDashV8';
+var $ = function(id){ return document.getElementById(id); };
+var CIRC = 2 * Math.PI * 7; // r=7
+
+/* ── 포맷 ── */
+function fmtKRW(n) {
+  if (n == null || isNaN(n)) return '—';
+  if (n >= 1000) return n.toLocaleString('ko-KR', {maximumFractionDigits:0});
+  if (n >= 1)    return n.toLocaleString('ko-KR', {maximumFractionDigits:2});
+  return n.toLocaleString('ko-KR', {maximumFractionDigits:6});
+}
+function fmtSh(n) {
+  if (n == null) return '—';
+  var a = Math.abs(n), s = n < 0 ? '-' : '';
+  if (a >= 1e12) return s + (a/1e12).toFixed(2) + '조';
+  if (a >= 1e8)  return s + (a/1e8).toFixed(1) + '억';
+  if (a >= 1e4)  return s + (a/1e4).toFixed(1) + '만';
+  return s + a.toLocaleString('ko-KR', {maximumFractionDigits:0});
+}
+function fmtPct(n) {
+  if (n == null || isNaN(n)) return '—';
+  return (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
+}
+function clrCls(n) { return n > 0 ? 'up' : n < 0 ? 'dn' : 'mu'; }
+function bdgCls(n) { return n > 0 ? 'b-up' : n < 0 ? 'b-dn' : 'b-nu'; }
+function arw(n)    { return n > 0 ? '▲' : n < 0 ? '▼' : '—'; }
+
+function setTag(id, cls, txt) {
+  var e = $(id); if (!e) return;
+  e.className = 'api-pill ' + cls; e.textContent = txt;
+}
+function setLoad(t) { var e = $('ldMsg'); if (e) e.textContent = t; }
+var wait = function(ms) { return new Promise(function(r){ setTimeout(r, ms); }); };
+
+/* ════════════════════════════════════════════════
+   1. 업비트 마켓 목록
+   ════════════════════════════════════════════════ */
+async function fetchMarkets() {
+  try {
+    var r = await fetch('https://api.upbit.com/v1/market/all?isDetails=false&_=' + Date.now(), {credentials:'omit'});
+    if (!r.ok) throw 0;
+    S.markets = (await r.json()).filter(function(m){ return m.market.startsWith('KRW-'); });
+    return true;
+  } catch(e) {
+    S.markets = FALLBACK_MARKETS;
+    return false;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   2. 업비트 WebSocket (Chrome/Edge/Safari 호환)
+   ════════════════════════════════════════════════ */
+function startWS() {
+  return new Promise(function(resolve) {
+    if (!S.markets.length) { resolve(false); return; }
+    try {
+      var ws = new WebSocket('wss://api.upbit.com/websocket/v1');
+      S.ws = ws;
+      var resolved = false, count = 0;
+      var timeout = setTimeout(function() {
+        if (!resolved) { ws.close(); resolve(false); }
+      }, 9000);
+
+      ws.binaryType = 'blob'; /* Chrome 필수 */
+
+      ws.onopen = function() {
+        ws.send(JSON.stringify([
+          {ticket: 'dash-' + Date.now()},
+          {type: 'ticker', codes: S.markets.map(function(m){ return m.market; }), isOnlyRealtime: false}
+        ]));
+      };
+
+      ws.onmessage = function(e) { /* async 금지 */
+        function handle(txt) {
+          try {
+            var d = JSON.parse(txt);
+            if (!d || d.type !== 'ticker' || !d.market) return;
+            var sg = d.change === 'RISE' ? 1 : d.change === 'FALL' ? -1 : 0;
+            S.tickers[d.market] = {
+              market: d.market,
+              trade_price: d.trade_price,
+              signed_change_price: d.signed_change_price,
+              signed_change_rate: d.change_rate * sg,
+              acc_trade_volume_24h: d.acc_trade_volume_24h,
+              acc_trade_price_24h: d.acc_trade_price_24h,
+              highest_52_week_price: d.highest_52_week_price,
+              lowest_52_week_price: d.lowest_52_week_price,
+            };
+            count++;
+            if (!resolved && count >= Math.min(30, S.markets.length)) {
+              resolved = true;
+              clearTimeout(timeout);
+              S.wsActive = true; S.priceSource = 'upbit-ws';
+              setTag('tUp', 'ap-ok', '● 업비트 실시간');
+              var el = $('wsStatus');
+              if (el) el.innerHTML = '<span class="ws-live"><span class="ws-dot"></span>실시간</span>';
+              resolve(true); renderAll();
+            } else if (resolved) { throttleRender(); }
+          } catch(err){}
+        }
+        if (typeof e.data === 'string') { handle(e.data); }
+        else { /* Blob → FileReader */
+          var fr = new FileReader();
+          fr.onload = function(){ handle(fr.result); };
+          fr.onerror = function(){};
+          fr.readAsText(e.data, 'utf-8');
+        }
+      };
+
+      ws.onerror = function() { if (!resolved) resolve(false); };
+      ws.onclose = function() {
+        S.wsActive = false;
+        if (S.priceSource === 'upbit-ws') setTimeout(function(){ startWS(); }, 3000);
+      };
+    } catch(e) { resolve(false); }
+  });
+}
+
+var _tt = null;
+function throttleRender() {
+  if (_tt) return;
+  _tt = setTimeout(function(){ _tt = null; renderAll(); }, 120);
+}
+
+/* ════════════════════════════════════════════════
+   3. 업비트 REST 폴백
+   ════════════════════════════════════════════════ */
+async function fetchUpbitREST() {
+  setTag('tUp', 'ap-load', '⏳ REST...');
+  var ids = S.markets.map(function(m){ return m.market; }), all = [];
+  for (var i = 0; i < ids.length; i += 100) {
+    var chunk = ids.slice(i, i+100).join(',');
+    for (var a = 0; a < 3; a++) {
+      try {
+        var r = await fetch('https://api.upbit.com/v1/ticker?markets=' + chunk + '&_=' + Date.now(), {credentials:'omit'});
+        if (!r.ok) throw 0;
+        var arr = await r.json(); all = all.concat(arr); break;
+      } catch(e) { if (a < 2) await wait(700*(a+1)); }
+    }
+  }
+  if (all.length > 0) {
+    S.tickers = {};
+    all.forEach(function(t){ S.tickers[t.market] = t; });
+    S.priceSource = 'upbit-rest';
+    setTag('tUp', 'ap-ok', '✓ 업비트 (' + all.length + '개)');
+    return true;
+  }
+  setTag('tUp', 'ap-fail', '✗ 업비트 실패'); return false;
+}
+
+/* ════════════════════════════════════════════════
+   4. CoinGecko
+   ════════════════════════════════════════════════ */
+async function fetchCoinGecko() {
+  setTag('tGk', 'ap-load', '⏳ CoinGecko...');
+  try {
+    var base = 'https://api.coingecko.com/api/v3/coins/markets';
+    var params = '&order=market_cap_desc&per_page=250&page=1&sparkline=false&price_change_percentage=24h&_=' + Date.now();
+    var opts = {credentials: 'omit'};
+    var rK = fetch(base + '?vs_currency=krw' + params, opts);
+    var rU = fetch(base + '?vs_currency=usd' + params, opts);
+    var results = await Promise.all([rK, rU]);
+    if (!results[0].ok || !results[1].ok) throw 0;
+    var dK = await results[0].json(), dU = await results[1].json();
+    S.geckoKRW = {}; S.geckoUSD = {};
+    dK.forEach(function(c){ var s=c.symbol&&c.symbol.toUpperCase(); if(s) S.geckoKRW[s]={krw:c.current_price,chg24:c.price_change_percentage_24h||0,vol24:c.total_volume,hi:c.high_24h,lo:c.low_24h}; });
+    dU.forEach(function(c){ var s=c.symbol&&c.symbol.toUpperCase(); if(s) S.geckoUSD[s]=c.current_price; });
+    setTag('tGk', 'ap-ok', '✓ CoinGecko (' + Object.keys(S.geckoKRW).length + '개)');
+    return true;
+  } catch(e) {
+    setTag('tGk', 'ap-fail', '✗ CoinGecko 실패'); return false;
+  }
+}
+
+function applyGeckoFallback() {
+  S.markets.forEach(function(m){
+    if (S.tickers[m.market]) return;
+    var sym = m.market.replace('KRW-', ''), g = S.geckoKRW[sym];
+    if (!g) return;
+    S.tickers[m.market] = {
+      market: m.market, trade_price: g.krw,
+      signed_change_price: g.krw*(g.chg24/100), signed_change_rate: g.chg24/100,
+      acc_trade_volume_24h: g.vol24/(g.krw||1), acc_trade_price_24h: g.vol24,
+      highest_52_week_price: g.hi||g.krw, lowest_52_week_price: g.lo||g.krw, _src:'cg',
+    };
+  });
+  if (!S.priceSource) { S.priceSource = 'coingecko'; setTag('tUp','ap-warn','⚠ CoinGecko KRW'); }
+}
+
+/* ════════════════════════════════════════════════
+   5. FRED M2
+   ════════════════════════════════════════════════ */
+var M2_FALLBACK = [
+  {d:'2023-01',v:21198},{d:'2023-02',v:20997},{d:'2023-03',v:20790},
+  {d:'2023-04',v:20633},{d:'2023-05',v:20524},{d:'2023-06',v:20528},
+  {d:'2023-07',v:20565},{d:'2023-08',v:20584},{d:'2023-09',v:20633},
+  {d:'2023-10',v:20632},{d:'2023-11',v:20717},{d:'2023-12',v:20901},
+  {d:'2024-01',v:21003},{d:'2024-02',v:21076},{d:'2024-03',v:21119},
+  {d:'2024-04',v:21056},{d:'2024-05',v:21048},{d:'2024-06',v:21154},
+  {d:'2024-07',v:21260},{d:'2024-08',v:21386},{d:'2024-09',v:21502},
+  {d:'2024-10',v:21668},{d:'2024-11',v:21795},{d:'2024-12',v:21862},
+  {d:'2025-01',v:21902},{d:'2025-02',v:21968},{d:'2025-03',v:22050},
+];
+
+async function fetchM2() {
+  setTag('tM2', 'ap-load', '⏳ M2...');
+  var ctrl = new AbortController();
+  var abortId = setTimeout(function(){ ctrl.abort(); }, 5000);
+  try {
+    var r = await fetch('https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&_=' + Date.now(), {credentials:'omit', signal: ctrl.signal});
+    clearTimeout(abortId);
+    if (!r.ok) throw 0;
+    var csv = await r.text();
+    var lines = csv.trim().split('\n').slice(1);
+    var parsed = lines.map(function(l){
+      var parts = l.split(',');
+      return {d:(parts[0]||'').trim(), v: parseFloat(parts[1])};
+    }).filter(function(x){ return x.d && !isNaN(x.v) && x.v > 0; });
+    if (parsed.length > 5) {
+      S.m2Data = parsed.slice(-27).map(function(x){ return {d:x.d.slice(0,7), v:x.v}; });
+      setTag('tM2', 'ap-ok', '✓ FRED M2');
+      renderM2(); return;
+    }
+  } catch(e) { clearTimeout(abortId); }
+  S.m2Data = M2_FALLBACK;
+  setTag('tM2', 'ap-warn', '⚠ M2 내장');
+  renderM2();
+}
+
+/* ════════════════════════════════════════════════
+   6. 환율
+   ════════════════════════════════════════════════ */
+async function fetchFx() {
+  setTag('tFx', 'ap-load', '⏳ 환율...');
+  var ts = Date.now();
+  var apis = [
+    {url:'https://open.er-api.com/v6/latest/USD?_='+ts, g:function(d){return d.rates&&d.rates.KRW;}},
+    {url:'https://api.exchangerate-api.com/v4/latest/USD', g:function(d){return d.rates&&d.rates.KRW;}},
+    {url:'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', g:function(d){return d.usd&&d.usd.krw;}},
+    {url:'https://api.frankfurter.app/latest?from=USD&to=KRW', g:function(d){return d.rates&&d.rates.KRW;}},
+  ];
+  for (var i = 0; i < apis.length; i++) {
+    try {
+      var r = await fetch(apis[i].url, {credentials:'omit'});
+      if (!r.ok) throw 0;
+      var v = apis[i].g(await r.json());
+      if (v && v > 1000) {
+        S.usdKrw = v;
+        $('fxVal').textContent = Math.round(v).toLocaleString('ko-KR');
+        setTag('tFx', 'ap-ok', '✓ ₩' + Math.round(v).toLocaleString());
+        return;
+      }
+    } catch(e) {}
+  }
+  $('fxVal').textContent = '1,380';
+  setTag('tFx', 'ap-warn', '⚠ 기본값');
+}
+
+/* ════════════════════════════════════════════════
+   드롭다운 채우기
+   ════════════════════════════════════════════════ */
+function fillSelect() {
+  var sel = $('coinSel');
+  sel.innerHTML = '<option value="">— 코인을 선택하세요 —</option>';
+  S.markets.forEach(function(m){
+    var sym = m.market.replace('KRW-','');
+    var o = document.createElement('option');
+    o.value = sym;
+    o.textContent = m.korean_name + '  (' + sym + ')';
+    sel.appendChild(o);
+  });
+}
+
+/* ════════════════════════════════════════════════
+   카운트다운
+   ════════════════════════════════════════════════ */
+function resetCD() {
+  clearInterval(S.cdTimer); clearTimeout(S.autoTimer);
+  S.cdSec = 10; updateCD(10);
+  S.cdTimer = setInterval(function(){
+    S.cdSec = Math.max(0, S.cdSec - 1); updateCD(S.cdSec);
+    if (S.cdSec <= 0) clearInterval(S.cdTimer);
+  }, 1000);
+  S.autoTimer = setTimeout(doRefresh, 10000);
+}
+function updateCD(s) {
+  $('cdNum').textContent = s;
+  $('cdCircle').style.strokeDashoffset = CIRC * (1 - s/10);
+}
+
+/* ════════════════════════════════════════════════
+   갱신
+   ════════════════════════════════════════════════ */
+async function doRefresh() {
+  var btn = $('rfBtn');
+  btn.disabled = true; btn.textContent = '...';
+  try {
+    if (!S.wsActive) {
+      var ok = await fetchUpbitREST();
+      if (!ok) applyGeckoFallback();
+    }
+    await fetchCoinGecko();
+    applyGeckoFallback();
+    renderAll();
+    var now = new Date().toLocaleTimeString('ko-KR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    $('tsUpdate').textContent = '갱신 ' + now;
+    showCards(); resetCD();
+  } catch(e) { console.error(e); resetCD(); }
+  finally { btn.disabled = false; btn.textContent = '↻ 갱신'; }
+}
+
+function showCards() {
+  $('ldCard').classList.add('hidden');
+  ['portCard','m2Card','kimCard','mktCard'].forEach(function(id){
+    $(id).classList.remove('hidden');
+    $(id).classList.add('fade');
+  });
+}
+
+function renderAll() {
+  renderKimchi(); renderMarket(); renderPortfolio();
+}
+
+/* ════════════════════════════════════════════════
+   M2 렌더링
+   ════════════════════════════════════════════════ */
+function renderM2() {
+  if (!S.m2Data.length) return;
+  var data = S.m2Data;
+  var latest = data[data.length - 1];
+  var prev1  = data.length >= 2  ? data[data.length-2]  : null;
+  var prev12 = data.length >= 13 ? data[data.length-13] : null;
+
+  $('m2Val').textContent = (latest.v/1000).toFixed(2) + '조$';
+  $('m2ValSub').textContent = '(≈ ₩' + ((latest.v/1000*S.usdKrw)/1e12).toFixed(0) + '경원)';
+  $('m2Date').textContent = latest.d;
+
+  if (prev1) {
+    var mom = ((latest.v - prev1.v) / prev1.v) * 100;
+    $('m2Mom').textContent = fmtPct(mom); $('m2Mom').className = 'hstat-val ' + clrCls(mom);
+    $('m2MomSub').textContent = (mom>=0?'+':'') + ((latest.v-prev1.v)/1000).toFixed(1) + '조$';
+    $('m2MomSub').className = 'hstat-sub ' + clrCls(mom);
+  }
+  if (prev12) {
+    var yoy = ((latest.v - prev12.v) / prev12.v) * 100;
+    $('m2Yoy').textContent = fmtPct(yoy); $('m2Yoy').className = 'hstat-val ' + clrCls(yoy);
+    $('m2YoySub').textContent = (yoy>=0?'+':'') + ((latest.v-prev12.v)/1000).toFixed(1) + '조$';
+    $('m2YoySub').className = 'hstat-sub ' + clrCls(yoy);
+  }
+
+  var labels = data.map(function(x){ return x.d.slice(0,7); });
+  var vals   = data.map(function(x){ return x.v/1000; });
+  var rising = vals[vals.length-1] >= (vals[vals.length-2] || 0);
+
+  if (S.charts.m2) { S.charts.m2.destroy(); S.charts.m2 = null; }
+  var ctx = $('m2Chart').getContext('2d');
+  var grad = ctx.createLinearGradient(0,0,0,200);
+  grad.addColorStop(0, rising ? 'rgba(215,0,16,.2)' : 'rgba(0,100,210,.2)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+  S.charts.m2 = new Chart(ctx, {
+    type: 'line',
+    data: { labels: labels, datasets: [{
+      data: vals, borderColor: rising ? '#d70010' : '#0064d2',
+      backgroundColor: grad, borderWidth: 2.5, pointRadius: 3,
+      pointHoverRadius: 5, pointBackgroundColor: rising ? '#d70010' : '#0064d2',
+      fill: true, tension: .38,
+    }]},
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: {display: false},
+        tooltip: {
+          backgroundColor: 'rgba(0,0,0,.8)', cornerRadius: 8, padding: 10,
+          callbacks: {label: function(c){ return '  $' + c.raw.toFixed(2) + '조'; }}
+        }
+      },
+      scales: {
+        x: { ticks:{color:'#aeaeb2',font:{size:10}}, grid:{color:'rgba(0,0,0,.05)'} },
+        y: { ticks:{color:'#aeaeb2',font:{size:10},callback:function(v){return v.toFixed(1)+'조$';}}, grid:{color:'rgba(0,0,0,.05)'} },
+      }
+    }
+  });
+}
+
+/* ════════════════════════════════════════════════
+   김치 프리미엄
+   ════════════════════════════════════════════════ */
+var MAJOR = ['BTC','ETH','XRP','SOL','DOGE','ADA','AVAX','MATIC','DOT','LINK','LTC','BCH','ATOM','UNI','SUI','TON'];
+
+function renderKimchi() {
+  var items = MAJOR.map(function(sym){
+    var t = S.tickers['KRW-'+sym], usd = S.geckoUSD[sym];
+    if (!t || !usd || !S.usdKrw) return null;
+    var upKrw = t.trade_price, glKrw = usd * S.usdKrw;
+    return {sym: sym, upKrw: upKrw, usd: usd, glKrw: glKrw, prem: (upKrw/glKrw-1)*100};
+  }).filter(Boolean);
+
+  var nw = $('kimNoteWrap'), nt = $('kimNote');
+  if (!items.length) {
+    nw.classList.remove('hidden'); nt.textContent = '⚠ 가격 데이터 로딩 중...';
+    $('kimGrid').innerHTML = ''; return;
+  }
+  nw.classList.add('hidden');
+
+  $('kimGrid').innerHTML = items.map(function(x){
+    var pc = clrCls(x.prem), tc = x.prem > 3 ? 'kh' : x.prem > 0 ? 'kp' : 'kn';
+    var st = x.prem > 3 ? '🔴 과열 주의' : x.prem > 1.5 ? '🟡 소폭 프리미엄' : x.prem > 0 ? '🟢 정상' : '🔵 역프리미엄';
+    return '<div class="kim-card '+tc+'">'
+      + '<div class="k-sym">'+x.sym+'</div>'
+      + '<div class="k-prem '+pc+'">'+(x.prem>=0?'+':'')+x.prem.toFixed(2)+'%</div>'
+      + '<div class="k-row"><span>업비트</span><span>₩'+fmtKRW(x.upKrw)+'</span></div>'
+      + '<div class="k-row"><span>글로벌</span><span>$'+x.usd.toLocaleString('en',{maximumFractionDigits:4})+'</span></div>'
+      + '<div class="k-row"><span>환산KRW</span><span>₩'+fmtKRW(Math.round(x.glKrw))+'</span></div>'
+      + '<div class="k-status '+pc+'">'+st+'</div>'
+      + '</div>';
+  }).join('');
+}
+
+/* ════════════════════════════════════════════════
+   시장 현황
+   ════════════════════════════════════════════════ */
+function getMktData() {
+  return S.markets.map(function(m){
+    var t = S.tickers[m.market]; if (!t) return null;
+    return { sym:m.market.replace('KRW-',''), ko:m.korean_name, en:m.english_name||'',
+      price:t.trade_price, chgPx:t.signed_change_price, chgPct:t.signed_change_rate*100,
+      vol24:t.acc_trade_volume_24h, trade24:t.acc_trade_price_24h,
+      hi52:t.highest_52_week_price, lo52:t.lowest_52_week_price };
+  }).filter(Boolean);
+}
+
+var SORTERS = {
+  vol_d:function(a,b){return b.trade24-a.trade24;}, vol_u:function(a,b){return a.trade24-b.trade24;},
+  chg_d:function(a,b){return b.chgPct-a.chgPct;},  chg_u:function(a,b){return a.chgPct-b.chgPct;},
+  px_d: function(a,b){return b.price-a.price;},    px_u: function(a,b){return a.price-b.price;},
+  nm_a: function(a,b){return a.ko.localeCompare(b.ko,'ko');}, nm_d:function(a,b){return b.ko.localeCompare(a.ko,'ko');},
+  sy_a: function(a,b){return a.sym.localeCompare(b.sym);}
+};
+
+function renderMarket() {
+  var coins = getMktData();
+  if (!coins.length) return;
+  if (S.search) {
+    var q = S.search.toLowerCase();
+    coins = coins.filter(function(c){ return c.sym.toLowerCase().indexOf(q)>=0 || c.ko.indexOf(S.search)>=0 || c.en.toLowerCase().indexOf(q)>=0; });
+  }
+  coins.sort(SORTERS[S.sortBy] || SORTERS.vol_d);
+  $('mktCnt').textContent = coins.length + '개';
+  var disp = coins.slice(0, S.showCnt);
+  $('mktBody').innerHTML = disp.map(function(c, i){
+    var ar = arw(c.chgPct), pc = clrCls(c.chgPct), bc = bdgCls(c.chgPct);
+    return '<tr>'
+      + '<td class="di" style="font-size:12px">'+(i+1)+'</td>'
+      + '<td><div class="coin-cell"><div class="coin-icon">'+c.sym.slice(0,2)+'</div>'
+      + '<div><div class="coin-name">'+c.ko+'</div><div class="coin-sym">'+c.sym+'</div></div></div></td>'
+      + '<td class="num" style="font-weight:700">₩'+fmtKRW(c.price)+'</td>'
+      + '<td class="num '+pc+'">'+ar+' ₩'+fmtKRW(Math.abs(c.chgPx))+'</td>'
+      + '<td class="num"><span class="badge '+bc+'">'+ar+' '+Math.abs(c.chgPct).toFixed(2)+'%</span></td>'
+      + '<td class="num mu" style="font-size:12px">'+fmtSh(c.vol24)+' '+c.sym+'</td>'
+      + '<td class="num mu" style="font-size:12px">'+fmtSh(c.trade24)+'원</td>'
+      + '<td class="num up" style="font-size:12px">₩'+fmtKRW(c.hi52)+'</td>'
+      + '<td class="num dn" style="font-size:12px">₩'+fmtKRW(c.lo52)+'</td>'
+      + '</tr>';
+  }).join('');
+  if (coins.length > S.showCnt) {
+    $('mktBody').innerHTML += '<tr class="more-row"><td colspan="9">'
+      + '<button class="more-btn" id="morB">▼ 더 보기 (' + (coins.length-S.showCnt) + '개)</button></td></tr>';
+    $('morB').onclick = function(){ S.showCnt += 50; renderMarket(); };
+  }
+}
+
+/* ════════════════════════════════════════════════
+   포트폴리오
+   ════════════════════════════════════════════════ */
+function savePort(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S.portfolio)); }catch(e){} }
+function loadPort(){ try{ S.portfolio = JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch(e){ S.portfolio=[]; } }
+
+function renderPortfolio() {
+  if (!S.portfolio.length) {
+    $('ptBody').innerHTML = '<tr><td colspan="8" style="text-align:center;padding:48px;color:var(--t2);font-size:15px">위 폼에서 코인을 추가하면 수익률이 자동 계산됩니다</td></tr>';
+    updStats(0,0,false); destroyCharts(); return;
+  }
+  var inv=0, cur=0, any=false;
+  var lbs=[], pnls=[], clrs=[], alcs=[];
+  var rows = S.portfolio.map(function(item, idx){
+    var t    = S.tickers['KRW-'+item.symbol];
+    var curP = t ? t.trade_price : null;
+    var curV = curP != null ? curP * item.qty : null;
+    var i2   = item.buyPrice * item.qty;
+    var pnl  = curV != null ? curV - i2 : null;
+    var pct  = pnl != null ? (pnl/i2)*100 : null;
+    inv += i2; if (curV != null){ cur += curV; any = true; }
+    lbs.push(item.symbol);
+    pnls.push(pnl != null ? Math.round(pnl) : 0);
+    clrs.push(pnl != null && pnl >= 0 ? 'rgba(215,0,16,.75)' : 'rgba(0,100,210,.75)');
+    alcs.push(curV || i2);
+    var pc = pnl != null ? clrCls(pnl) : 'mu';
+    var bc = pct != null ? bdgCls(pct) : 'b-nu';
+    var priceEl = curP != null ? '<span style="font-weight:700">₩'+fmtKRW(curP)+'</span>' : '<span class="di" style="font-size:12px">로딩중</span>';
+    var pnlEl   = pnl  != null ? '<span class="'+pc+'">'+(pnl>=0?'+':'')+fmtSh(Math.round(pnl))+'원</span>' : '<span class="di">—</span>';
+    var pctEl   = pct  != null ? '<span class="badge '+bc+'">'+arw(pct)+' '+fmtPct(pct)+'</span>' : '<span class="di">—</span>';
+    return '<tr>'
+      + '<td><div class="coin-cell"><div class="coin-icon">'+item.symbol.slice(0,2)+'</div>'
+      + '<div class="coin-name">'+item.symbol+'</div></div></td>'
+      + '<td class="num">'+item.qty.toLocaleString('ko-KR',{maximumFractionDigits:8})+'</td>'
+      + '<td class="num mu">₩'+fmtKRW(item.buyPrice)+'</td>'
+      + '<td class="num">'+priceEl+'</td>'
+      + '<td class="num">'+(curV!=null?fmtSh(Math.round(curV))+'원':'<span class="di">—</span>')+'</td>'
+      + '<td class="num">'+pnlEl+'</td>'
+      + '<td class="num">'+pctEl+'</td>'
+      + '<td><button class="btn-del" onclick="rmItem('+idx+')">×</button></td>'
+      + '</tr>';
+  });
+  $('ptBody').innerHTML = rows.join('');
+  updStats(inv, cur, any);
+  renderCharts(lbs, pnls, clrs, alcs);
+}
+
+function updStats(inv, cur, has) {
+  var pnl = cur - inv, ret = inv > 0 ? (pnl/inv)*100 : 0;
+  $('sInv').textContent = fmtSh(Math.round(inv)) + '원';
+  $('sCur').textContent = has && cur > 0 ? fmtSh(Math.round(cur)) + '원' : '—';
+  $('sPnl').textContent = has && cur > 0 ? (pnl>=0?'+':'') + fmtSh(Math.round(pnl)) + '원' : '—';
+  $('sPnl').className = 'hstat-val ' + (has && cur > 0 ? clrCls(pnl) : '');
+  $('sRet').textContent = has && cur > 0 ? fmtPct(ret) : '—';
+  $('sRet').className = 'hstat-val ' + (has && cur > 0 ? clrCls(ret) : '');
+}
+
+function destroyCharts() {
+  ['pnl','alc'].forEach(function(k){ if(S.charts[k]){ S.charts[k].destroy(); S.charts[k]=null; } });
+}
+
+function renderCharts(lbs, pnls, clrs, alcs) {
+  destroyCharts();
+  var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var TC   = isDark ? '#98989d' : '#6e6e73';
+  var GC   = isDark ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.05)';
+  var TBGC = isDark ? 'rgba(0,0,0,.85)' : 'rgba(255,255,255,.95)';
+  var TCLR = isDark ? '#f5f5f7' : '#1d1d1f';
+  var TIP  = {backgroundColor:TBGC,borderColor:'rgba(0,0,0,.1)',borderWidth:1,titleColor:TCLR,bodyColor:TC,padding:10,cornerRadius:8,displayColors:false};
+
+  S.charts.pnl = new Chart($('pnlC').getContext('2d'), {
+    type: 'bar',
+    data: {labels:lbs, datasets:[{data:pnls, backgroundColor:clrs, borderRadius:6, borderSkipped:false}]},
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: {legend:{display:false}, tooltip:{...TIP, callbacks:{label:function(c){ return ' '+(c.raw>=0?'+':'')+Math.round(c.raw).toLocaleString('ko-KR')+'원'; }}}},
+      scales: {x:{ticks:{color:TC,font:{size:10}},grid:{color:GC}}, y:{ticks:{color:TC,font:{size:10},callback:function(v){return fmtSh(v);}},grid:{color:GC}}}
+    }
+  });
+
+  var PAL = ['#0071e3','#d70010','#ff9f0a','#34c759','#5ac8fa','#af52de','#ff6b35','#30d158','#bf5af2','#64d2ff'];
+  S.charts.alc = new Chart($('alcC').getContext('2d'), {
+    type: 'doughnut',
+    data: {labels:lbs, datasets:[{data:alcs, backgroundColor:PAL.slice(0,lbs.length), borderWidth:3, borderColor:isDark?'#1c1c1e':'#ffffff', hoverOffset:5}]},
+    options: {
+      responsive:true, maintainAspectRatio:false, cutout:'64%',
+      plugins: {
+        legend:{display:true,position:'right',labels:{color:TC,boxWidth:10,padding:10,font:{size:11}}},
+        tooltip:{...TIP, callbacks:{label:function(c){ var t=c.dataset.data.reduce(function(a,b){return a+b;},0); return ' '+fmtSh(Math.round(c.raw))+'원 ('+(c.raw/t*100).toFixed(1)+'%)'; }}}
+      }
+    }
+  });
+}
+
+window.rmItem = function(idx) { S.portfolio.splice(idx,1); savePort(); renderPortfolio(); };
+
+/* ════════════════════════════════════════════════
+   이벤트
+   ════════════════════════════════════════════════ */
+$('rfBtn').onclick    = function(){ clearInterval(S.cdTimer); clearTimeout(S.autoTimer); doRefresh(); };
+$('sortSel').onchange = function(e){ S.sortBy=e.target.value; S.showCnt=50; renderMarket(); };
+$('srInp').oninput    = function(e){ S.search=e.target.value.trim(); S.showCnt=50; renderMarket(); };
+
+$('addBtn').onclick = function(){
+  var sym   = $('coinSel').value;
+  var price = parseFloat($('bpInp').value);
+  var qty   = parseFloat($('bqInp').value);
+  if (!sym)            { alert('코인을 선택해 주세요.'); return; }
+  if (!price||price<=0){ alert('평균 매수가를 입력해 주세요.'); return; }
+  if (!qty||qty<=0)    { alert('보유 수량을 입력해 주세요.'); return; }
+  var ex = S.portfolio.findIndex(function(p){ return p.symbol===sym; });
+  if (ex >= 0) { if (!confirm(sym+' 이미 있습니다. 업데이트 할까요?')) return; S.portfolio[ex]={symbol:sym,buyPrice:price,qty:qty}; }
+  else S.portfolio.push({symbol:sym,buyPrice:price,qty:qty});
+  savePort(); renderPortfolio();
+  $('coinSel').value=''; $('bpInp').value=''; $('bqInp').value='';
+};
+
+$('clrBtn').onclick = function(){
+  if (!S.portfolio.length) return;
+  if (!confirm('포트폴리오를 모두 삭제할까요?')) return;
+  S.portfolio=[]; savePort(); renderPortfolio();
+};
+
+/* ════════════════════════════════════════════════
+   폴백 마켓 목록
+   ════════════════════════════════════════════════ */
+var FALLBACK_MARKETS = [
+  {market:'KRW-BTC',korean_name:'비트코인',english_name:'Bitcoin'},
+  {market:'KRW-ETH',korean_name:'이더리움',english_name:'Ethereum'},
+  {market:'KRW-XRP',korean_name:'리플',english_name:'Ripple'},
+  {market:'KRW-SOL',korean_name:'솔라나',english_name:'Solana'},
+  {market:'KRW-DOGE',korean_name:'도지코인',english_name:'Dogecoin'},
+  {market:'KRW-ADA',korean_name:'에이다',english_name:'Cardano'},
+  {market:'KRW-AVAX',korean_name:'아발란체',english_name:'Avalanche'},
+  {market:'KRW-MATIC',korean_name:'폴리곤',english_name:'Polygon'},
+  {market:'KRW-DOT',korean_name:'폴카닷',english_name:'Polkadot'},
+  {market:'KRW-LINK',korean_name:'체인링크',english_name:'Chainlink'},
+  {market:'KRW-LTC',korean_name:'라이트코인',english_name:'Litecoin'},
+  {market:'KRW-BCH',korean_name:'비트코인캐시',english_name:'Bitcoin Cash'},
+  {market:'KRW-ATOM',korean_name:'코스모스',english_name:'Cosmos'},
+  {market:'KRW-UNI',korean_name:'유니스왑',english_name:'Uniswap'},
+  {market:'KRW-SUI',korean_name:'수이',english_name:'Sui'},
+  {market:'KRW-TON',korean_name:'톤코인',english_name:'Toncoin'},
+  {market:'KRW-NEAR',korean_name:'니어프로토콜',english_name:'NEAR'},
+  {market:'KRW-HBAR',korean_name:'헤데라',english_name:'Hedera'},
+  {market:'KRW-OP',korean_name:'옵티미즘',english_name:'Optimism'},
+  {market:'KRW-ARB',korean_name:'아비트럼',english_name:'Arbitrum'},
+  {market:'KRW-APT',korean_name:'앱토스',english_name:'Aptos'},
+  {market:'KRW-INJ',korean_name:'인젝티브',english_name:'Injective'},
+  {market:'KRW-SEI',korean_name:'세이',english_name:'Sei'},
+  {market:'KRW-PEPE',korean_name:'페페',english_name:'Pepe'},
+  {market:'KRW-SHIB',korean_name:'시바이누',english_name:'Shiba Inu'},
+  {market:'KRW-ETC',korean_name:'이더리움클래식',english_name:'Ethereum Classic'},
+  {market:'KRW-XLM',korean_name:'스텔라루멘',english_name:'Stellar'},
+  {market:'KRW-TRX',korean_name:'트론',english_name:'TRON'},
+  {market:'KRW-EOS',korean_name:'이오스',english_name:'EOS'},
+  {market:'KRW-SAND',korean_name:'더샌드박스',english_name:'The Sandbox'},
+  {market:'KRW-MANA',korean_name:'디센트럴랜드',english_name:'Decentraland'},
+  {market:'KRW-AAVE',korean_name:'에이브',english_name:'Aave'},
+  {market:'KRW-GRT',korean_name:'더그래프',english_name:'The Graph'},
+  {market:'KRW-CHZ',korean_name:'칠리즈',english_name:'Chiliz'},
+  {market:'KRW-VET',korean_name:'비체인',english_name:'VeChain'},
+  {market:'KRW-FIL',korean_name:'파일코인',english_name:'Filecoin'},
+  {market:'KRW-ICP',korean_name:'인터넷컴퓨터',english_name:'Internet Computer'},
+  {market:'KRW-BAT',korean_name:'베이직어텐션토큰',english_name:'Basic Attention Token'},
+  {market:'KRW-ZRX',korean_name:'제로엑스',english_name:'0x'},
+  {market:'KRW-CRV',korean_name:'커브다오',english_name:'Curve DAO'},
+  {market:'KRW-ALGO',korean_name:'알고랜드',english_name:'Algorand'},
+  {market:'KRW-IMX',korean_name:'이뮤터블',english_name:'Immutable'},
+  {market:'KRW-CRO',korean_name:'크로노스',english_name:'Cronos'},
+  {market:'KRW-KSM',korean_name:'쿠사마',english_name:'Kusama'},
+  {market:'KRW-QTUM',korean_name:'퀀텀',english_name:'Qtum'},
+  {market:'KRW-ENJ',korean_name:'엔진코인',english_name:'Enjin'},
+  {market:'KRW-ZIL',korean_name:'질리카',english_name:'Zilliqa'},
+  {market:'KRW-FLOW',korean_name:'플로우',english_name:'Flow'},
+  {market:'KRW-SNX',korean_name:'신세틱스',english_name:'Synthetix'},
+  {market:'KRW-WAVES',korean_name:'웨이브',english_name:'Waves'},
+];
+
+/* ════════════════════════════════════════════════
+   초기화
+   ════════════════════════════════════════════════ */
+async function init() {
+  loadPort();
+  setLoad('코인 목록 및 환율 로딩 중...');
+
+  await Promise.all([fetchMarkets(), fetchFx(), fetchM2()]);
+
+  fillSelect();
+  $('ldCard').classList.add('hidden');
+  $('portCard').classList.remove('hidden');
+  $('m2Card').classList.remove('hidden');
+
+  setTag('tUp','ap-load','⏳ WebSocket 연결 중...');
+  var wsOk, gkOk;
+  var results = await Promise.all([startWS(), fetchCoinGecko()]);
+  wsOk = results[0]; gkOk = results[1];
+
+  if (!wsOk) {
+    var restOk = await fetchUpbitREST();
+    if (!restOk) applyGeckoFallback();
+  } else { applyGeckoFallback(); }
+
+  renderAll();
+  var now = new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('tsUpdate').textContent = '갱신 ' + now;
+  showCards(); resetCD();
+}
+
+init();
+</script>
+</body>
+</html>
